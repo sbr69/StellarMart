@@ -11,8 +11,6 @@
 # production
 /build
 
-# downloaded binary assets (large files, tracked via curl scripts)
-/public/downloads
 
 # environment variables — never commit secrets
 .env
