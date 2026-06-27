@@ -1,127 +1,246 @@
 # StellarMart
 
-StellarMart is a decentralized digital marketplace built on the [Stellar](https://stellar.org) blockchain. It enables users to purchase digital products such as eBooks, music tracks, study notes, and templates using XLM (Lumens) via the Stellar Testnet. 
+A digital marketplace built on the Stellar blockchain. Buy eBooks, music, study notes, and design templates — paying with XLM directly from your browser wallet, no middlemen involved.
 
-The application utilizes the **Freighter Wallet** (and is extensible to other Stellar-supported wallets) to facilitate secure, client-side transaction signing. The user interface features an editorial light-theme layout built with React and Tailwind CSS, prioritizing structured typography and clean, accessible user flows.
+The Stellar SDK handles transaction building, Freighter handles signing, and Horizon handles submission. The app itself never touches a private key.
 
----
-
-## Features
-
-- **Wallet Integration** — Instant connection and disconnection using Freighter Wallet.
-- **On-Chain Transactions** — Native XLM payments processed directly on the Stellar Testnet via the Horizon API.
-- **Instant Downloads** — Purchased digital products are instantly unlocked and downloadable directly from the browser.
-- **Friendbot Faucet** — Built-in funding feature to request test XLM directly from the wallet interface.
-- **Explorer Links** — Seamless redirection to check balances and transaction statuses on the Stellar Expert block explorer.
-- **Editorial Visuals** — A structured, print-inspired design language utilizing the Cormorant Garamond and Plus Jakarta Sans typefaces.
+> **Note:** This project runs entirely on the Stellar **Testnet**. No real funds are involved.
 
 ---
 
-## Visual Walkthrough
+## What it does
 
-Here is a step-by-step breakdown of how the marketplace operates:
+- Connect your Freighter wallet and see your live XLM balance pulled from Horizon.
+- Browse products across four categories: eBooks, Music, Study Notes, and Templates.
+- Filter by category or search by name in real time.
+- Click buy, review the price, and confirm — Freighter pops up for your signature.
+- A 4-step modal walks you through building → signing → submitting → confirming the transaction.
+- Once confirmed, the download button unlocks. Your purchase history persists across page refreshes via `localStorage`.
+- Need test funds? There's a built-in Friendbot faucet link so you can top up instantly.
+- Every transaction links out to Stellar Expert so you can verify it on-chain.
 
-### 1. Connecting Wallet
-Users must connect their Freighter wallet to see their current XLM balance.
+---
 
-<!-- TODO: Add screenshot of wallet connection screen here -->
-<!-- <img src="screenshots/connect-wallet.png" alt="Connect Wallet Screen" width="800" /> -->
+## Project Structure
 
-### 2. Browsing & Buying
-Products can be filtered by category or searched in real-time. Unpurchased items show their price in XLM and a buy button.
-
-<!-- TODO: Add screenshot of product catalog and search here -->
-<!-- <img src="screenshots/product-catalog.png" alt="Product Catalog Screen" width="800" /> -->
-
-### 3. Confirming Transaction
-Upon clicking buy, a 4-step modal guides the user through building, signing (via the wallet extension pop-up), submitting, and confirming the transaction on-chain.
-
-<!-- TODO: Add screenshot of transaction signing flow here -->
-<!-- <img src="screenshots/transaction-flow.png" alt="Transaction Confirmation Modal" width="800" /> -->
-
-### 4. Unlocking Downloads
-Once confirmed, the transaction hash is recorded locally, and the button changes to download the purchased file.
-
-<!-- TODO: Add screenshot of unlocked product downloads here -->
-<!-- <img src="screenshots/downloads-unlocked.png" alt="Unlocked Downloads" width="800" /> -->
+```
+src/
+├── components/
+│   ├── Navbar.js               # Top nav with wallet connect button
+│   ├── HeroSection.js          # Landing banner
+│   ├── SearchBar.js            # Real-time product search
+│   ├── CategoryFilter.js       # Category pill filters
+│   ├── ProductGrid.js          # Product listing layout
+│   ├── ProductCard.js          # Individual product card with buy/download
+│   ├── ProductDetailModal.js   # Product details overlay
+│   ├── TransactionModal.js     # 4-step purchase flow modal
+│   ├── ConnectWalletButton.js  # Wallet connection + balance display
+│   ├── DownloadButton.js       # Unlockable download after purchase
+│   └── Footer.js
+├── context/
+│   ├── WalletContext.js        # Freighter connection state
+│   └── PurchaseContext.js      # Purchase records + localStorage sync
+├── data/
+│   ├── products.js             # Product catalog data
+│   └── constants.js            # Network config, wallet address
+├── pages/
+│   ├── StorePage.js            # Main marketplace page
+│   └── PurchasesPage.js        # User's purchase history
+├── services/
+│   └── stellar.js              # Horizon queries + transaction helpers
+├── App.js
+└── index.css
+```
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
+| What | How |
 |---|---|
-| **Frontend** | React 19, Tailwind CSS |
-| **Blockchain Client** | `@stellar/stellar-sdk` (v16.0.1) |
-| **Wallet API** | `@stellar/freighter-api` (v6.0.1) |
-| **Network** | Stellar Testnet (Horizon) |
-| **Icons** | Lucide React |
-| **Notifications** | React Hot Toast |
+| UI framework | React 19 |
+| Styling | Tailwind CSS v3 |
+| Blockchain | Stellar Testnet via Horizon API |
+| Stellar SDK | `@stellar/stellar-sdk` v16 |
+| Wallet | `@stellar/freighter-api` v6 |
+| Icons | Lucide React |
+| Toasts | React Hot Toast |
 
 ---
 
-## Getting Started
+## Running Locally
 
-### Prerequisites
+### What you need first
 
-- [Node.js](https://nodejs.org/) v18+
-- [Freighter Wallet](https://freighter.app/) browser extension installed
-- Freighter configured to use the **Test Network** (Settings > Network > Testnet)
+- **Node.js v18 or higher** — [nodejs.org](https://nodejs.org/)
+- **Freighter wallet extension** — [freighter.app](https://freighter.app/) — install it in Chrome or Brave
+- Freighter must be set to **Testnet**: open the extension → Settings → Network → select Testnet
 
-### Local Setup
+### Steps
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/stellar-project.git
-   cd stellar-project
-   ```
+**1. Clone the repo**
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+```bash
+git clone https://github.com/YOUR_USERNAME/stellar-project.git
+cd stellar-project
+```
 
-3. **Development Logo:**
-   Ensure a PNG logo named `logo.png` exists in the `public/` directory (e.g., `public/logo.png`) to render branding properly in the navbar and footer.
+**2. Install dependencies**
 
-4. **Start the development server:**
-   ```bash
-   npm start
-   ```
-   
-   The application will launch at `https://localhost:3000`. 
-   
-   > **Note:** React is configured to start with HTTPS. Because of the self-signed certificate, your browser will display a warning. Click **Advanced** and select **Proceed to localhost** to access the site. HTTPS is mandatory for Freighter Wallet APIs to connect.
+```bash
+npm install
+```
 
----
+**3. Start the dev server**
 
-Settings are maintained in [src/data/constants.js](src/data/constants.js):
+```bash
+npm start
+```
 
-- `MARKETPLACE_WALLET`: The Stellar public address that receives testnet XLM payments (`GAS7MXJI3CIRUPZTA75VBMJXAJGUYCLBPHCTZQWGC7OTVSAKZN553WYX`).
-- `HORIZON_URL`: The Stellar Horizon API node endpoint (`https://horizon-testnet.stellar.org`).
-- `NETWORK_PASSPHRASE`: Defines the network identification string (`Test SDF Network ; September 2015`).
+The app runs at **`https://localhost:3000`**.
+
+> **Browser warning:** The dev server uses a self-signed HTTPS certificate — HTTPS is required for the Freighter wallet API to function. Your browser will show a security warning on first load. Click **Advanced** → **Proceed to localhost (unsafe)** to get past it. This is expected behavior and completely harmless in a local dev environment.
+
+**4. Fund your test wallet**
+
+Once the app opens and you've connected Freighter, use the Friendbot link in the wallet panel to load your testnet account with free XLM. You need a small balance to cover product prices and the transaction fee (fees are fractions of a cent on testnet).
 
 ---
 
-## Architecture Flow
+## Screenshots
 
-When a user initiates a purchase:
-1. **Load Account:** The application queries the Horizon server using the user's public address to fetch the sequence number.
-2. **Build Transaction:** A payment operation is constructed using the Stellar SDK targeting the `MARKETPLACE_WALLET` for the exact product price.
-3. **Sign Transaction:** The unsigned XDR string is sent to Freighter Wallet. The user reviews and signs the transaction.
-4. **Submit Transaction:** The signed XDR string is submitted back to the Horizon endpoint.
-5. **Unlock Asset:** Upon receipt confirmation, the transaction hash is mapped to the product ID, saving the state in React Context and the browser's `localStorage` for persistence.
+A full walkthrough of the app — from landing to verified purchase.
 
 ---
 
-## Security
+### Hero Section
 
-- **Client-Side Signing** — Private keys and seeds never touch this application. Transaction payloads are signed exclusively inside the sandbox of the Freighter browser extension.
-- **Sandboxed Testnet** — This system is hardcoded to the Stellar Testnet. Real mainnet XLM funds cannot be used.
+![StellarMart landing page](public/ss/landing.png)
+
+---
+
+### Step 1 — Connect your wallet
+
+Click the **Connect Wallet** button in the top-right corner to link your Freighter extension.
+
+![Connect wallet button](public/ss/ss1.png)
+
+---
+
+### Step 2 — Fund your wallet with Friendbot
+
+No testnet XLM? Use the built-in Friendbot faucet directly from the UI to top up your account instantly.
+
+![Fund wallet with Friendbot](public/ss/ss2.png)
+
+---
+
+### Step 3 — Check your balance
+
+Once connected, your live XLM balance is pulled from Horizon and displayed in the wallet panel.
+
+![Check balance](public/ss/ss3.png)
+
+---
+
+### Step 4 — Browse the catalog and buy with XLM
+
+Browse products across categories. Each card shows the price in XLM. Hit **Buy** to start the purchase flow.
+
+![Product catalog with buy button](public/ss/ss4.png)
+
+---
+
+### Step 5 — Wallet connection prompt
+
+If your wallet isn't connected yet, clicking **Buy** will prompt you to connect it first.
+
+![Connect wallet on buy](public/ss/ss5.png)
+
+---
+
+### Step 6 — Waiting for your approval
+
+The transaction is built and sent to Freighter. The modal waits while you review and approve the payment in the extension.
+
+![Waiting for Freighter approval](public/ss/ss6.png)
+
+---
+
+### Step 7 — Payment success or failure
+
+The modal updates to show whether your payment was confirmed on-chain or encountered an error.
+
+![Payment success or failure state](public/ss/ss7.png)
+
+---
+
+### Step 8 — Download unlocked
+
+After a successful payment, the **Download** button activates immediately.
+
+![Download unlocked after purchase](public/ss/ss8.png)
+
+---
+
+### Step 9 — My Purchases
+
+All your confirmed purchases are listed in the **My Purchases** section, persisted across sessions via `localStorage`.
+
+![My Purchases section](public/ss/ss9.png)
+
+---
+
+### Step 10 — Download working
+
+The download function pulls the file directly from the product record and saves it to your device.
+
+![Download function in action](public/ss/ss10.png)
+
+---
+
+### Step 11 — Verify on Stellar Expert
+
+Click the **Tx** button on any purchase to open the full transaction details — hash, ledger, amount, and more on [stellar.expert](https://stellar.expert).
+
+![Transaction details on Stellar Expert](public/ss/ss11.png)
+
+---
+
+## Configuration
+
+Everything network-related lives in [`src/data/constants.js`](src/data/constants.js):
+
+```js
+MARKETPLACE_WALLET  // Stellar address that receives payments
+HORIZON_URL         // https://horizon-testnet.stellar.org
+NETWORK_PASSPHRASE  // "Test SDF Network ; September 2015"
+```
+
+If you want to test with a different receiving wallet, swap `MARKETPLACE_WALLET` for any funded testnet address.
+
+---
+
+## How a Purchase Works
+
+Here's what actually happens when you click the buy button:
+
+1. **Fetch sequence number** — The app queries Horizon with the buyer's public key to get their current account sequence number (required to build a valid transaction).
+2. **Build the transaction** — A `Payment` operation is constructed using the Stellar SDK. Destination is `MARKETPLACE_WALLET`, amount is the product price in XLM.
+3. **Sign via Freighter** — The unsigned XDR envelope is sent to Freighter, which shows the user a review screen. The user approves and the extension signs it. The app never sees the private key.
+4. **Submit to Horizon** — The signed XDR is posted to the Horizon endpoint.
+5. **Unlock the download** — On success, the transaction hash is stored in React Context and written to `localStorage`. The product's download button activates and stays unlocked across sessions.
+
+---
+
+## Security Notes
+
+- **No private keys.** Signing happens inside the Freighter extension sandbox. The app only ever works with public addresses and unsigned transaction XDR blobs.
+- **Testnet only.** Both the Horizon URL and network passphrase are hardcoded to Testnet. Real XLM from mainnet cannot enter this system.
+- **Client-side purchase state.** Records are kept in `localStorage`. Clearing browser storage will reset your purchase history in the UI — but the on-chain transactions still exist and are verifiable any time via the Stellar Expert links.
 
 ---
 
 ## License
 
 MIT
-
