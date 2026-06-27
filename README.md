@@ -81,26 +81,10 @@ Once confirmed, the transaction hash is recorded locally, and the button changes
    npm install
    ```
 
-3. **Initialize download assets:**
-   The application expects download files to exist in `public/downloads/`. You can create placeholder files or run the following commands to download mock assets:
-   ```bash
-   mkdir -p public/downloads
-   curl -L -o public/downloads/react-mastery.pdf https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter.pdf
-   curl -L -o public/downloads/rust-systems.pdf https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter.pdf
-   curl -L -o public/downloads/dsa-ultimate.pdf https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter.pdf
-   curl -L -o public/downloads/ml-foundations.pdf https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter.pdf
-   curl -L -o public/downloads/blockchain-dev.pdf https://raw.githubusercontent.com/posquit0/Awesome-CV/master/examples/coverletter.pdf
-   curl -L -o public/downloads/dev-portfolio.zip https://github.com/daattali/beautiful-jekyll/archive/refs/heads/master.zip
-   curl -L -o public/downloads/resume-pro.zip https://github.com/posquit0/Awesome-CV/archive/refs/heads/master.zip
-   curl -L -o public/downloads/neon-horizons.flac https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3
-   curl -L -o public/downloads/midnight-protocol.flac https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3
-   curl -L -o public/downloads/solar-drift.flac https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3
-   ```
+3. **Development Logo:**
+   Ensure a PNG logo named `logo.png` exists in the `public/` directory (e.g., `public/logo.png`) to render branding properly in the navbar and footer.
 
-4. **Add a Logo:**
-   Add a PNG logo named `logo.png` to the `public/` directory (e.g., `public/logo.png`) to render the branding in the navbar and footer.
-
-5. **Start the development server:**
+4. **Start the development server:**
    ```bash
    npm start
    ```
